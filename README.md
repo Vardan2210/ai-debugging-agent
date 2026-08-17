@@ -1,8 +1,49 @@
-# Debugging Agent
+# AI Debugging Agent
 
 A small, experimental AI coding agent built to explore **tool calling, agentic workflows, and debugging with free AI models**.
 
 The project is intentionally minimal. It isn't meant to be a production-ready coding agent or a replacement for tools like a full IDE agent. Instead, it's a toy project for experimenting with the core ideas behind one.
+
+## Setup & Usage
+
+This project uses [uv](https://docs.astral.sh/uv/) for Python environment and dependency management. It requires **Python 3.14+**.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Vardan2210/ai-debugging-agent.git
+cd ai-debugging-agent
+```
+
+### 2. Install dependencies
+
+```bash
+uv sync
+```
+
+### 3. Configure your API key
+
+The agent uses **OpenRouter** to access AI models. Create an API key through OpenRouter and add it to a `.env` file in the root of the repository.
+
+```env
+OPENROUTER_API_KEY=your_api_key_here
+```
+
+### 4. Run the agent
+
+Pass the debugging task as a command-line argument:
+
+```bash
+uv run main.py "There is a bug in the calculator. Find it and fix it."
+```
+
+For more detailed output, use the `--verbose` flag:
+
+```bash
+uv run main.py "Find and fix the bug in the calculator." --verbose
+```
+
+The agent will then explore the included calculator project, inspect files, run Python code, make changes, and run the program again to verify its fix.
 
 ## What it does
 
